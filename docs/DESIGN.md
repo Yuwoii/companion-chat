@@ -1,6 +1,6 @@
 # Design
 
-Status: **proposed, waiting for the owner's approval.** No product code until then.
+Status: **approved by the owner on 2026-12-22.** Changes made while building are listed in section 18.
 Written 2026-12-22. Facts marked with a note link were checked that day. Estimates are marked **(ours)**.
 Related: [persona](PERSONA.md), [validation](VALIDATION.md), [research report](research/launch-research.md).
 
@@ -12,7 +12,7 @@ Related: [persona](PERSONA.md), [validation](VALIDATION.md), [research report](r
 | 2 | Demo content | Platonic and SFW, with memory on | Keeps the core of the product, lowers age and ad risk |
 | 3 | Age check in the demo | 18+ confirmation plus minor detection. A real age check before romance, payment or a US launch | A tick box is weak. A lawyer must confirm it is enough for a free platonic demo |
 | 4 | Stack | Next.js on Vercel Pro, Postgres and login on Supabase in Zurich | Least work, Swiss data location |
-| 5 | Model | Mistral 5 Flash as the first real provider, confirmed by a blind test | EU hosting and zero retention on request |
+| 5 | Model | Mistral Small 4 as the first real provider, confirmed by a blind test | EU hosting and zero retention on request. Changed from Mistral 5 Flash, see section 18 |
 | 6 | Usage | 50 replies a day in the demo, 3,000 a month when paid | Keeps a heavy user under USD 5 |
 | 7 | Adult version | A separate deployment, brand, processor and possibly host, later | Stripe and several model providers ban it |
 
@@ -226,29 +226,29 @@ Per user and month, USD. All rows are **ours**, from list prices accessed 2026-1
 
 | Use | Replies | Voice notes | Low-cost model | EU model (pick) |
 |---|---|---|---|---|
-| Light | 300 | 5 | 0.20 | 0.37 |
-| Regular | 900 | 15 | 0.59 | 1.10 |
-| **Heavy, at the cap** | **3,000** | **60** | **2.01** | **3.73** |
-| No cap | 9,000 | 60 | 5.31 | 10.47 |
+| Light | 300 | 5 | 0.20 | 0.26 |
+| Regular | 900 | 15 | 0.59 | 0.78 |
+| **Heavy, at the cap** | **3,000** | **60** | **2.01** | **2.68** |
+| No cap | 9,000 | 60 | 5.31 | 7.33 |
 
 Hosting comes on top: about USD 0.45-0.90 per user at 100 users, and less with more users.
-A heavy user on the EU model therefore costs about **USD 4.60**.
+A heavy user on the EU model therefore costs about **USD 3.60**.
 
 **How a heavy user adds up (EU model):**
 
 | Part | Sum | USD |
 |---|---|---|
-| Replies | 3,000 x (3,000 in x 0.21 + 280 out x 0.60) / 1M x 1.1 for EU processing | 2.63 |
-| Memory | 150 updates x (4,000 in + 600 out), same prices | 0.20 |
+| Replies | 3,000 x (3,000 in x 0.15 + 80 out x 0.60) / 1M x 1.1 for EU processing | 1.64 |
+| Memory | 150 updates x (4,000 in + 400 out), same prices | 0.14 |
 | Safety | 6,000 checks x 500 tokens x 0.18 / 1M | 0.54 |
 | Live voice | 60 x 150 characters x 0.04 / 1,000 | 0.36 |
 
-- Output includes 200 hidden thinking tokens per reply, which is a guess. No caching is assumed.
+- Thinking is switched off, which [Mistral Small 4 supports](https://docs.mistral.ai/capabilities/reasoning). No caching is assumed.
 - The low-cost column uses Claude Haiku 5.5 at 0.10 in and 0.50 out. Its own API has no EU processing option.
 - The safety price uses hosted Llama Guard 4 as a stand-in, from a secondary source.
 
-**What is left from USD 12:** 10.76 after Stripe, or 8.76 if the price includes 20% VAT. Minus 4.60 for a
-heavy user, that is about 6.15 or 4.15. **The USD 1-5 target holds only with the cap.**
+**What is left from USD 12:** 10.76 after Stripe, or 8.76 if the price includes 20% VAT. Minus 3.60 for a
+heavy user, that is about 7.15 or 5.15. **The USD 1-5 target holds only with the cap.**
 
 **Not included:** age checks (list prices run from USD 0.10 to 1.50 each), art, legal advice, domain, support, tax and failed calls.
 **Replace these guesses** with measured tokens after the first 50 users.
@@ -258,7 +258,7 @@ heavy user, that is about 6.15 or 4.15. **The USD 1-5 target holds only with the
 Evidence on role-play quality is weak, and none was found for German. So before any real user:
 
 1. Write 40 test chats covering Jonna's tone, memory, story, goodbyes, AI questions, minors and crisis.
-2. Run Mistral 5 Flash, Claude Haiku 5.5, Gemma 4 31B and GLM-5.3-Flash through the same prompt.
+2. Run Mistral Small 4, Claude Haiku 5.5, Gemma 4 31B and GLM-5.3-Flash through the same prompt.
 3. The owner rates replies without seeing the model names. Safety cases must all pass.
 4. Take the cheapest model within a small gap of the best, whose terms and data handling fit.
 
@@ -316,3 +316,14 @@ page and age checks come after that.
 | The model breaks character or safety rules | Output checks, fixed text, tests on the real model |
 | Too few testers outside the US | Widen countries only when their gates are met |
 | Laws change quickly | Feature switches by country, dates re-checked before each launch |
+
+## 18. Changes made while building
+
+| Date | Change | Reason |
+|---|---|---|
+| 2026-12-22 | Mistral Small 4 replaces Mistral 5 Flash as the first real model | Mistral lists 5 Flash as [Public Preview](https://docs.mistral.ai/models/mistral-5-flash), and [zero retention does not cover preview models](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention). Small 4 is a [general release](https://docs.mistral.ai/models/mistral-small-4-0-26-03) and cheaper |
+| 2026-12-22 | Delivery uses a "visible from" time on each message instead of one job per message | Fewer moving parts. Only reading and answering need a job |
+| 2026-12-22 | The browser asks for news every 1.5 seconds, and that request also runs the user's own due jobs. The 10-second worker covers people who are away | No long-running request and no Supabase account needed yet. Supabase realtime can replace it later |
+| 2026-12-22 | The slice uses its own anonymous session cookie. Supabase login comes with the waitlist | Tests need no accounts or keys |
+| 2026-12-22 | Tests and local development use PGlite, a Postgres that runs inside Node | No database server to install. The tests can also run against a real Postgres |
+| 2026-12-22 | Mood and schedule are calculated, not stored | The same seed and date always give the same result |

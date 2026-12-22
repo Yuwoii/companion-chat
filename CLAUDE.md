@@ -7,8 +7,8 @@ Start every session by reading `docs/STATUS.md`, then `docs/DECISIONS.md`.
 
 ## Phase gate
 
-**Do not write product code until the owner approves `docs/DESIGN.md`.**
-Approval must be recorded in `docs/DECISIONS.md`. Until then: docs and repo tooling only.
+The owner approved `docs/DESIGN.md` on 2026-12-22. Build in the order of its section 15.
+Going public, payments, adult mode or opening a new country each need a new approval from the owner.
 
 ## Product rules (fixed by the owner)
 
@@ -30,7 +30,9 @@ Approval must be recorded in `docs/DECISIONS.md`. Until then: docs and repo tool
 ## Commands
 
 - `bash scripts/check-repo.sh`: repo checks (required files, secrets, JSON, doc links). CI runs it.
-- App commands: none yet. Add them here with the scaffold.
+- `npm ci`, then `npm run dev` (mock providers, in-memory database, no keys).
+- `npm run check`: repo checks, lint, types and unit tests. `npm run test:e2e`: phone-screen tests (builds first).
+- `npm run db:generate` after changing `src/server/schema.ts`. `npm run db:migrate` for a real Postgres.
 
 ## Conventions
 

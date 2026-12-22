@@ -95,7 +95,7 @@ say so in the first line. If 52 users do not arrive in four weeks, widen the cou
 | Ads, only after a written answer | USD 50-75 |
 | Held back until 6 of 52 is reached | USD 75-125 |
 | Hosting during the test | About USD 45 a month |
-| Model, voice and safety checks for 100 users | About USD 20 |
+| Model, voice and safety checks for 100 users | About USD 15 |
 | **Hard stop for services** | **USD 100 a month** |
 
 Legal advice, final art and voice recording are not included.
