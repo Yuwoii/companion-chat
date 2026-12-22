@@ -29,7 +29,10 @@ Phase 1 (setup) is ready for review. Phase 2 (persona and design) starts with th
 
 ## Blockers
 
-None for Phase 2. Before launch: written approval from the chosen model, voice and payment providers.
+- CI has not run yet. GitHub refused to start the job on 2026-12-22 because of the account's
+  payment or spending limit. The same checks pass locally. The owner needs to fix it under
+  GitHub "Billing & plans", then the job can be re-run.
+- Before launch: written approval from the chosen model, voice and payment providers.
 
 ## Known gaps
 
