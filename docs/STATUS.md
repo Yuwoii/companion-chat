@@ -4,36 +4,46 @@ Last updated: 2026-12-22
 
 ## Phase
 
-Phase 1 (setup) is ready for review. Phase 2 (persona and design) is written and waits for the
-owner's approval. No product code yet.
+Phase 3 (build). The first safe-for-work slice works on mock providers. Nothing is public.
 
 ## Done
 
-- Checked the cloud environment: tools, network, git, browser, Postgres and Redis.
-- Added the base files, repo checks and CI.
-- CI passes on GitHub.
-- The owner picked Jonna from three concepts.
-- Wrote [PERSONA.md](PERSONA.md), [DESIGN.md](DESIGN.md) and [VALIDATION.md](VALIDATION.md).
-- Ran the market, price, terms and legal research early: [report](research/launch-research.md),
-  with source notes in `docs/research/notes/`.
+- Phase 1 (setup) and Phase 2 (persona, design, validation). The owner approved the design.
+- Engine: her week, mood, friendship stage, seven story days, reply timing and photo choice.
+- Chat server: encrypted messages, bursts, delivery, read receipts, limits, usage and cost counting.
+- Safety: fixed help screen, likely-minor lock, AI answer, sexual content deflection, output checks.
+- Memory with a page to correct, keep and delete. Export, deletion and retention.
+- Phone screens: onboarding, chat, memory, settings and help, in light and dark.
+- Seven placeholder pictures and one placeholder clip.
+- Mistral Small 4 and Mistral moderation behind config, tested only against a fake server.
+- CI runs lint, types, unit tests, server tests on two databases, and phone-screen tests.
 
 ## Next
 
-1. The owner approves or changes the proposals in [DESIGN.md](DESIGN.md), section 1.
-2. Record the approval in [DECISIONS.md](DECISIONS.md).
-3. Start Phase 3 with step 1 of the build order in DESIGN.md, section 15.
+1. The owner tries the demo and says what feels off.
+2. Test the real model with a Mistral key, then the blind test (step 7 in [DESIGN.md](DESIGN.md), section 15).
+3. Then, each on its own: story days 8 to 30, waitlist page, login, push.
 
 ## Open for the owner
 
-- Approve the design, or say what to change.
-- Launch language: English, German or both.
-- A lawyer must confirm the start date and scope of New York's Article 48.
+- Launch language: English, German or both. The safety rules cover English and German, her prompt and lines only English.
+- A Mistral key for the first live test. It goes in the environment settings, never in chat.
+- A lawyer must confirm the points in DESIGN.md, section 16, before anything goes public.
 
 ## Blockers
 
-None for Phase 2. Before launch: written approval from the chosen model, voice and payment providers.
+None for the private demo. Before launch: written approval from the model, voice and payment providers,
+and the lawyer's answers.
 
 ## Known gaps
 
-- No live model, voice or device tests have been run. The cost figures are estimates.
-- Some findings rest on secondary sources. The report marks them [S].
+- No live model, live moderation, voice or real-device test has been run. Cost figures are estimates.
+- The mock writes canned lines, so the demo shows timing and flow, not how good her replies are.
+- Local safety rules are keyword lists. They miss indirect wording. The moderation model is the second layer.
+- The story stops after seven days. After that she has ordinary days.
+- The account is a cookie on one device. Clearing the browser loses access until login exists. Unused accounts
+  are removed after 180 days.
+- `POST /api/worker` needs a scheduler once hosted. Without it, people who closed the app get their answer when
+  they come back, and retention does not run.
+- Daily limits reset at midnight UTC.
+- She does not text first yet.

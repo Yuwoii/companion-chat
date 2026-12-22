@@ -327,3 +327,5 @@ page and age checks come after that.
 | 2026-12-22 | The slice uses its own anonymous session cookie. Supabase login comes with the waitlist | Tests need no accounts or keys |
 | 2026-12-22 | Tests and local development use PGlite, a Postgres that runs inside Node | No database server to install. The tests can also run against a real Postgres |
 | 2026-12-22 | Mood and schedule are calculated, not stored | The same seed and date always give the same result |
+| 2026-12-22 | She does not text first in this slice | That needs push and login to be useful |
+| 2026-12-22 | A remembered fact is stored only if most of its words appear in the user's own messages | Stops the model from inventing facts about people |

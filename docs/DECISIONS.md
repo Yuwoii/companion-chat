@@ -16,6 +16,7 @@ Newest last. Mark a replaced decision as superseded instead of deleting it.
 | 2026-12-22 | The character is Jonna, the repairer. The name is a working title | Owner | Picked from [three concepts](persona-concepts.md) |
 | 2026-12-22 | **The design is approved. Product code may start** | Owner | Answered the approval question with "Approve, start building". Covers the proposals in [DESIGN.md](DESIGN.md), section 1 |
 | 2026-12-22 | First real model is Mistral Small 4, not Mistral 5 Flash | Claude | 5 Flash is a preview model, which zero retention does not cover. Same provider, lower price |
+| 2026-12-22 | The app refuses to start with adult mode on, with test settings on Vercel, or with a real model but no real moderation in production | Claude | Wrong settings should fail loudly, not run unsafely |
 
 ## Open
 
