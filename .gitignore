@@ -1,0 +1,35 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and builds
+node_modules/
+.next/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.vercel/
+.wrangler/
+
+# Tests and logs
+playwright-report/
+test-results/
+*.log
+
+# Local data: never commit chats, exports or unlicensed media
+/data/
+*.sqlite
+*.db
+/media-private/
+
+# Machine-specific
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json
+CLAUDE.local.md
+next-env.d.ts
