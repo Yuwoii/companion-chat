@@ -13,17 +13,18 @@ Newest last. Mark a replaced decision as superseded instead of deleting it.
 | 2026-12-22 | No project skills or subagents yet | Claude | Nothing repeats often enough to justify one |
 | 2026-12-22 | Repo checks are one shell script that CI also runs | Claude | No stack is chosen, so nothing should depend on one |
 | 2026-12-22 | Research ran before the persona choice | Claude | It does not depend on the persona, and it changes the design |
+| 2026-12-22 | The character is Jonna, the repairer. The name is a working title | Owner | Picked from [three concepts](persona-concepts.md) |
 
 ## Open
 
-These come from the [research report](research/launch-research.md). Recommendations are not decisions.
+The proposals wait for approval in [DESIGN.md](DESIGN.md), section 1. They are not decisions yet.
 
-| Question | Recommendation |
+| Question | Proposal |
 |---|---|
-| Demo countries | Block the US at first. New York's Article 48 bars cross-session memory, relationship talk and expressed feelings without a real age check. Its start date is disputed: 1 January or June 2027 |
-| Age check timing | Before memory, relationship progression or romance |
-| Usage cap | About 3,000 replies a month, to stay under USD 5 |
-| Adult version | Treat it as a separate product, with its own processor and suppliers |
-| Return test | 52 demo users from all sources, pass at 6 or more returning. USD 100-200 of ads alone is too little |
-| Character art | Original illustration with a written rights assignment |
-| Stack | To be chosen in `DESIGN.md` |
+| Demo countries | Switzerland, then the EU. US and UK blocked |
+| Age check | 18+ confirmation for the platonic demo, a real check before romance, payment or the US. The research report suggested a real check before memory for everyone, so a lawyer must confirm this lighter version |
+| Stack | Next.js on Vercel Pro, Supabase in Zurich |
+| Model | Mistral 5 Flash first, confirmed by a blind test |
+| Usage cap | 50 replies a day in the demo, 3,000 a month when paid |
+| Adult version | Separate deployment and suppliers, later |
+| Launch language | Not proposed yet. The owner decides |

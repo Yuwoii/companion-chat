@@ -1,6 +1,6 @@
 # Persona concepts
 
-Status: waiting for the owner's choice. Written 2026-12-22.
+Status: the owner chose A, Jonna, on 2026-12-22. Kept for reference. Current version: [PERSONA.md](PERSONA.md).
 
 **Owner's vibe:** like a normal person, a bit quirky, interested in the user but with her own
 life. Easygoing, chill, casual.
